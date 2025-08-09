@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    header {
+      background: #343a40;
+      color: white;
+      padding: 20px 40px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #00bcd4;
+    }
+
+    section {
+      padding: 100px 40px;
+      min-height: 100vh;
+    }
+
+    .about, .skills, .projects, .resume, .contact {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.6s ease-in-out;
+    }
+
+    .visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      border-bottom: 3px solid #00bcd4;
+      display: inline-block;
+    }
+
+    .skills ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .skills li {
+      background: #00bcd4;
+      color: white;
+      display: inline-block;
+      margin: 5px;
+      padding: 10px 15px;
+      border-radius: 20px;
+      transition: background 0.3s;
+    }
+
+    .skills li:hover {
+      background: #0288d1;
+    }
+
+    .project-card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .resume a {
+      text-decoration: none;
+      background: #00bcd4;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      display: inline-block;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+
+    .resume a:hover {
+      background: #0288d1;
+    }
+
+    .contact form {
+      max-width: 500px;
+    }
+
+    .contact input, .contact textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .contact button {
+      padding: 12px 20px;
+      background: #00bcd4;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .contact button:hover {
+      background: #0288d1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #343a40;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      nav a {
+        margin: 10px 10px;
+        display: inline-block;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Shenbagam.k</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about" class="about">
+    <h2 class="section-title">About Me</h2>
+    <p>Hello! I'm Shenbagam.I am currently persuing Bachelor of Engineering in the department of Electronics and Communication Engineering at UCEK,Curiosity sparked my journey into tech, and ever since, I've been building smart solutions that bring hardware and code together.
+
+From crafting IoT devices that monitor the environment to designing web interfaces that communicate with embedded systems, I love blending creativity with technology.
+
+Whether it’s using an ESP8266 to track real-time data or developing a smart garbage segregation system — I believe small innovations lead to big changes.
+
+🔧 I work with:
+‣ Microcontrollers (ESP8266, Arduino)
+‣ C, Embedded C, and Python
+‣ IoT protocols & web technologies (HTML, CSS, JS)
+
+🚀 I'm driven by purpose, powered by code, and always ready for the next challenge. Let’s an aspiring Embedded Systems & IoT developer passionate about technology, coding, and automation.</p>
+  </section>
+
+  <section id="skills" class="skills">
+    <h2 class="section-title">Skills</h2>
+    <ul>
+      <li>C Programming</li>
+      <li>Embedded Systems</li>
+      <li>ESP8266 / ESP32</li>
+      <li>Arduino</li>
+      <li>HTML / CSS / JS</li>
+      <li>IoT Protocols</li>
+      <li>Python</li>
+      <li>Microsoft office</li>
+      <li>Cloud Computing</li>
+    </ul>
+  </section>
+
+  <section id="projects" class="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="project-card">
+      <h3>IoT-based Temperature Monitor</h3>
+      <p>This project is designed to measure and monitor real-time temperature and humidity data using a DHT11 sensor connected to an ESP8266 microcontroller. The collected data is transmitted via Wi-Fi and displayed on a web dashboard accessible from any browser on the same network.
+
+🔧 Key Features:
+Uses ESP8266 (NodeMCU) for wireless connectivity
+
+DHT11 sensor captures temperature and humidity data
+
+Real-time monitoring through a web-based interface
+
+Includes Wi-Fi configuration portal for flexible network setup
+
+Simple, responsive web design for viewing data on any device
+
+💡 Applications:
+Smart home and office climate monitoring
+
+Agricultural or greenhouse automation
+
+Remote weather station systems
+
+Industrial environment monitoring</p>
+    </div>
+    <div class="project-card">
+      <h3>Garbage Segregation System</h3>
+      <p>his project is designed to automatically segregate waste into categories like biodegradable, non-biodegradable, and metallic waste using sensors and automation technology. The system aims to reduce manual effort in waste sorting and promote efficient recycling practices.
+
+🔧 Key Features:
+Uses IR sensors, metal sensors, and ultrasonic sensors to detect and classify waste
+
+Microcontroller-based system (like Arduino or ESP32) for controlling the logic
+
+Waste is automatically directed to the correct bin using servo motors or actuators
+
+Can be extended with IoT integration for remote monitoring or smart city applications
+
+💡 Applications:
+Household or apartment waste management
+
+Smart bins for public places and offices
+
+Integration into municipal solid waste systems
+
+Educational demonstrations on sustainability</p>
+    </div>
+  </section>
+
+  <section id="resume" class="resume">
+    <h2 class="section-title">Resume</h2>
+    <p>Download my resume below:</p>
+    <a href=""C:\portfolio\Shenbagam_Resume (1).pdf"" target="_blank">Download Resume</a>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="section-title">Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea rows="4" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2025 Shenba Ponni. All rights reserved.
+  </footer>
+
+  <script>
+    // Scroll animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    });
+
+    document.querySelectorAll('section').forEach((section) => {
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>
